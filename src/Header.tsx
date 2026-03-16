@@ -99,7 +99,7 @@ export default function Header({
           <div className="wh-flex-shrink-0">
             <Link
               href={finalTitleHref}
-              className="wh-no-underline wh-flex wh-items-center wh-gap-3 wh-text-2xl wh-font-bold wh-text-gray-900 hover:wh-text-gray-700"
+              className="wh-no-underline wh-flex wh-items-center wh-gap-3 wh-text-2xl wh-font-bold wh-text-gray-900 wh-site-title hover:wh-text-gray-700"
             >
               {finalLogoUrl && (
                 <img

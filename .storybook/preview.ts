@@ -1,4 +1,5 @@
 import type { Preview } from '@storybook/react';
+import '@jamiekyu/website-theme/dist/theme.css';
 import '../dist/header.css';
 import './preview.css';
 

@@ -1,5 +1,9 @@
 /* Storybook specific styles - the header CSS is imported from dist/header.css */
 
+:root {
+  --font-kalam: 'Kalam', cursive;
+}
+
 /* Basic body styling for Storybook */
 body {
   margin: 0;
