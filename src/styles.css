@@ -1,5 +1,9 @@
-@tailwind components;
-@tailwind utilities;
+/* Tailwind v4 config: utilities only (no preflight), prefixed with `wh:` */
+@import 'tailwindcss/theme.css' layer(theme) prefix(wh);
+@import 'tailwindcss/utilities.css' source(none);
+
+@source "./";
+@source "../.storybook";
 
 /* Initialize transform variables for header component */
 *, *::before, *::after {

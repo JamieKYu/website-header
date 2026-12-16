@@ -3,6 +3,15 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { getHeaderConfig } from './config';
 
+// Legacy class names that @jamiekyu/website-theme targets (with !important) to
+// apply theme colors. Tailwind v4 generates no styles for them; they are hooks only.
+const themeHooks = {
+  header: 'wh-bg-white wh-shadow-sm wh-border-gray-200',
+  title: 'wh-text-gray-900 hover:wh-text-gray-700',
+  link: 'wh-text-gray-700 hover:wh-text-gray-900',
+  divider: 'wh-border-gray-200',
+};
+
 export interface NavigationItem {
   label: string;
   href: string;
@@ -54,8 +63,8 @@ export default function Header({
   }, [finalAlwaysVisible]);
 
   const renderNavigationItem = (item: NavigationItem, isMobile = false) => {
-    const baseClassName = `wh-no-underline wh-text-gray-700 hover:wh-text-gray-900 wh-px-3 wh-py-2 wh-text-sm wh-font-medium ${
-      isMobile ? '' : 'wh-transition-colors'
+    const baseClassName = `${themeHooks.link} wh:no-underline wh:text-gray-700 wh:hover:text-gray-900 wh:px-3 wh:py-2 wh:text-sm wh:font-medium ${
+      isMobile ? '' : 'wh:transition-colors'
     }`;
 
     const handleClick = () => {
@@ -90,22 +99,22 @@ export default function Header({
   };
 
   return (
-    <header className={`wh-fixed wh-top-0 wh-left-0 wh-right-0 wh-z-50 wh-bg-white wh-shadow-sm wh-border-b wh-border-gray-200 wh-transition-transform wh-duration-300 ${
-      isVisible ? 'wh-translate-y-0' : 'wh--translate-y-full'
+    <header className={`${themeHooks.header} wh:fixed wh:top-0 wh:left-0 wh:right-0 wh:z-50 wh:bg-white wh:shadow-xs wh:border-b wh:border-gray-200 wh:transition-transform wh:duration-300 ${
+      isVisible ? 'wh:translate-y-0' : 'wh:-translate-y-full'
     } ${className}`}>
-      <div className="wh-max-w-7xl wh-mx-auto wh-px-4 sm:wh-px-6 lg:wh-px-8">
-        <div className="wh-flex wh-justify-between wh-items-center wh-h-16">
+      <div className="wh:max-w-7xl wh:mx-auto wh:px-4 wh:sm:px-6 wh:lg:px-8">
+        <div className="wh:flex wh:justify-between wh:items-center wh:h-16">
           {/* Logo */}
-          <div className="wh-flex-shrink-0">
+          <div className="wh:shrink-0">
             <Link
               href={finalTitleHref}
-              className="wh-no-underline wh-flex wh-items-center wh-gap-3 wh-text-2xl wh-font-bold wh-text-gray-900 wh-site-title hover:wh-text-gray-700"
+              className={`${themeHooks.title} wh-site-title wh:no-underline wh:flex wh:items-center wh:gap-3 wh:text-2xl wh:font-bold wh:text-gray-900 wh:hover:text-gray-700`}
             >
               {finalLogoUrl && (
                 <img
                   src={finalLogoUrl}
                   alt={finalTitle || 'Logo'}
-                  className="wh-h-16 wh-w-auto"
+                  className="wh:h-16 wh:w-auto"
                 />
               )}
               {finalTitle}
@@ -113,18 +122,18 @@ export default function Header({
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="wh-hidden md:wh-flex wh-space-x-8">
+          <nav className="wh:hidden wh:md:flex wh:space-x-8">
             {finalNavigationItems.map(item => renderNavigationItem(item))}
           </nav>
 
           {/* Mobile menu button */}
-          <div className="md:wh-hidden">
+          <div className="wh:md:hidden">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="wh-bg-transparent wh-border-0 wh-text-gray-700 hover:wh-text-gray-900 wh-p-2"
+              className={`${themeHooks.link} wh:bg-transparent wh:border-0 wh:text-gray-700 wh:hover:text-gray-900 wh:p-2`}
             >
               <svg
-                className="wh-h-6 wh-w-6"
+                className="wh:h-6 wh:w-6"
                 fill="none"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -144,8 +153,8 @@ export default function Header({
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:wh-hidden wh-border-t wh-border-solid wh-border-gray-200 wh-pt-4 wh-pb-4">
-            <div className="wh-flex wh-flex-col wh-space-y-2">
+          <div className={`${themeHooks.divider} wh:md:hidden wh:border-t wh:border-solid wh:border-gray-200 wh:pt-4 wh:pb-4`}>
+            <div className="wh:flex wh:flex-col wh:space-y-2">
               {finalNavigationItems.map(item => renderNavigationItem(item, true))}
             </div>
           </div>

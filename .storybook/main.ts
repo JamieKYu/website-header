@@ -1,5 +1,8 @@
 import type { StorybookConfig } from '@storybook/react-webpack5';
 import webpack from 'webpack';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
 
 const config: StorybookConfig = {
   "stories": [
@@ -7,8 +10,8 @@ const config: StorybookConfig = {
     "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"
   ],
   "addons": [
-    "@storybook/addon-essentials",
-    "@storybook/addon-interactions"
+    "@storybook/addon-docs",
+    "@storybook/addon-webpack5-compiler-swc"
   ],
   "framework": {
     "name": "@storybook/react-webpack5",
@@ -47,23 +50,6 @@ const config: StorybookConfig = {
     config.resolve.extensions = Array.from(
       new Set([...(config.resolve.extensions || []), '.ts', '.tsx'])
     );
-
-    // Add a rule to handle TypeScript files in stories and preview
-    if (!config.module) {
-      config.module = { rules: [] };
-    }
-    config.module.rules = [
-      ...(config.module.rules || []),
-      {
-        test: /\.(ts|tsx)$/,
-        use: [
-          {
-            loader: require.resolve('ts-loader'),
-            options: { transpileOnly: true },
-          },
-        ],
-      },
-    ];
 
     config.plugins = config.plugins || [];
     config.plugins.push(
