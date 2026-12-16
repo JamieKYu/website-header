@@ -9,9 +9,10 @@
     "dist/header.css"
   ],
   "scripts": {
+    "clean": "rm -rf dist",
     "build:css": "tailwindcss -i ./src/styles.css -o ./dist/header.css --minify",
     "build:ts": "tsc",
-    "build": "npm run build:css && npm run build:ts",
+    "build": "npm run clean && npm run build:css && npm run build:ts",
     "dev": "tsc --watch",
     "prepublishOnly": "npm run build",
     "storybook": "storybook dev -p 6006",
