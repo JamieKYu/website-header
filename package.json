@@ -1,6 +1,6 @@
 {
   "name": "@jamiekyu/website-header",
-  "version": "1.0.25",
+  "version": "1.0.27",
   "description": "Shared header component for Next.js applications",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -24,7 +24,7 @@
     "react-dom": ">=18.0.0"
   },
   "dependencies": {
-    "@jamiekyu/website-theme": "latest"
+    "@jamiekyu/website-theme": "^1.0.4"
   },
   "devDependencies": {
     "@storybook/addon-docs": "^11.0.5",
