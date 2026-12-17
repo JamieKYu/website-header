@@ -24,7 +24,7 @@
     "react-dom": ">=18.0.0"
   },
   "dependencies": {
-    "@jamiekyu/website-theme": "latest"
+    "@jamiekyu/website-theme": "^1.0.4"
   },
   "devDependencies": {
     "@storybook/addon-docs": "^11.0.5",
